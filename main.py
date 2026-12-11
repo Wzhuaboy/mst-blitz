@@ -7,12 +7,14 @@ def main():
         data = f.read()
     nums = list(map(int, data.split()))
     n = nums[0]
+    m = nums[1]
     os.makedirs('/output', exist_ok=True)
     out = '/output/' + (name[:-3] + '.out' if name.endswith('.in') else name + '.out')
     if n == 1:
         ans = 0
     else:
-        edges = sorted(zip(nums[4::3], nums[2::3], nums[3::3]))
+        end = 2 + 3 * m
+        edges = sorted(zip(nums[4:end:3], nums[2:end:3], nums[3:end:3]))
         parent = list(range(n))
         size = [1] * n
         total = 0
